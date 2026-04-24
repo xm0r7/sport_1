@@ -1,0 +1,150 @@
+# نظام إدارة الموظفين والمدربين الرياضيين
+# Sports Staff Management System Requirements
+
+## متطلبات النظام الأساسية (System Requirements)
+- PHP >= 8.2
+- Composer >= 2.0
+- Node.js >= 16.0
+- NPM >= 8.0
+- MySQL >= 8.0 أو PostgreSQL >= 13.0 أو SQLite >= 3.35
+
+## إطار العمل والمكتبات الأساسية (Core Framework & Libraries)
+laravel/framework:^12.0
+laravel/sanctum:^4.2
+laravel/tinker:^2.10.1
+
+## مصادقة وتسجيل الدخول (Authentication)
+laravel/breeze:^2.3
+
+## إدارة الأدوار والصلاحيات (Roles & Permissions)
+spatie/laravel-permission:^6.23
+
+## تصدير البيانات (Data Export)
+maatwebsite/excel:4.x-dev
+barryvdh/laravel-dompdf:^3.1
+mpdf/mpdf:^8.2
+
+## أدوات التطوير (Development Tools)
+barryvdh/laravel-ide-helper:^3.6
+laravel/pail:^1.2.2
+laravel/pint:^1.24
+laravel/sail:^1.41
+
+## اختبارات (Testing)
+phpunit/phpunit:^11.5.3
+mockery/mockery:^1.6
+fakerphp/faker:^1.23
+nunomaduro/collision:^8.6
+
+## متطلبات الواجهة الأمامية (Frontend Requirements)
+- Tailwind CSS
+- Vite
+- Alpine.js (اختياري)
+
+## متطلبات قاعدة البيانات (Database Requirements)
+- دعم UTF-8 للغة العربية
+- Foreign Key Constraints
+- Indexing للبحث السريع
+
+## متطلبات الخادم (Server Requirements)
+- Apache >= 2.4 أو Nginx >= 1.18
+- SSL Certificate (للإنتاج)
+- Memory Limit >= 256MB
+- Max Execution Time >= 300 seconds (للتصدير)
+- File Upload Limit >= 10MB
+
+## متطلبات الأمان (Security Requirements)
+- HTTPS في بيئة الإنتاج
+- Firewall Configuration
+- Regular Security Updates
+- Backup Strategy
+
+## متطلبات الأداء (Performance Requirements)
+- Redis أو Memcached للتخزين المؤقت (اختياري)
+- Queue Driver (Redis/Database) للمهام الثقيلة
+- CDN للملفات الثابتة (اختياري)
+
+## متطلبات النسخ الاحتياطي (Backup Requirements)
+- Automated Database Backup
+- File System Backup
+- Backup Verification System
+
+## متطلبات المراقبة (Monitoring Requirements)
+- Log Management System
+- Error Tracking (Sentry اختياري)
+- Performance Monitoring
+
+## متطلبات التوافق (Compatibility Requirements)
+- Modern Web Browsers (Chrome, Firefox, Safari, Edge)
+- Mobile Responsive Design
+- RTL Language Support (Arabic)
+
+## متطلبات التطوير (Development Requirements)
+- Git Version Control
+- Code Standards (PSR-12)
+- Documentation
+- Testing Coverage
+
+## الحد الأدنى لمواصفات الخادم (Minimum Server Specifications)
+- CPU: 2 Cores
+- RAM: 4GB
+- Storage: 20GB SSD
+- Bandwidth: 100Mbps
+
+## الحد المُوصى به لمواصفات الخادم (Recommended Server Specifications)
+- CPU: 4+ Cores
+- RAM: 8GB+
+- Storage: 50GB+ SSD
+- Bandwidth: 1Gbps
+- Load Balancer (للتطبيقات الكبيرة)
+
+## متطلبات البيئات المختلفة (Environment Requirements)
+
+### بيئة التطوير (Development)
+- Laravel Sail أو XAMPP/WAMP
+- Debug Mode Enabled
+- Local Database
+- Hot Reload (Vite)
+
+### بيئة الاختبار (Testing)
+- Separate Test Database
+- Automated Testing Suite
+- Code Coverage Reports
+
+### بيئة الإنتاج (Production)
+- Debug Mode Disabled
+- Optimized Autoloader
+- Cached Configuration
+- Queue Workers
+- Scheduled Tasks (Cron Jobs)
+- SSL Certificate
+- Regular Backups
+- Monitoring System
+
+## متطلبات الصيانة (Maintenance Requirements)
+- Regular Laravel Updates
+- Security Patches
+- Database Optimization
+- Log Rotation
+- Performance Monitoring
+- Backup Verification
+
+## متطلبات التوثيق (Documentation Requirements)
+- API Documentation
+- User Manual
+- Installation Guide
+- Deployment Guide
+- Troubleshooting Guide
+
+## متطلبات التدريب (Training Requirements)
+- Admin User Training
+- End User Training
+- Technical Documentation
+- Video Tutorials (اختياري)
+
+## ملاحظات إضافية (Additional Notes)
+- يُنصح بإجراء اختبارات شاملة قبل النشر
+- يجب إعداد نظام مراقبة للأخطاء
+- يُفضل استخدام CDN لتحسين الأداء
+- يجب إعداد نظام نسخ احتياطي تلقائي
+- يُنصح بإجراء تحديثات أمنية دورية

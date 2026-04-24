@@ -1,0 +1,33 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('training_goals', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('member_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('coach_id')->constrained()->cascadeOnDelete();
+            $table->string('type', 50); // weight_loss, muscle_gain, target_weight, endurance, flexibility, other
+            $table->string('title');
+            $table->decimal('target_value', 8, 2)->nullable();
+            $table->decimal('current_value', 8, 2)->nullable();
+            $table->string('unit', 20)->nullable(); // kg, %, cm, etc.
+            $table->date('target_date')->nullable();
+            $table->string('status', 20)->default('active'); // active, achieved, cancelled
+            $table->text('notes')->nullable();
+            $table->timestamps();
+
+            $table->index(['member_id', 'status']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('training_goals');
+    }
+};

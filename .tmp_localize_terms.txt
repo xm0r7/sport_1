@@ -1,0 +1,152 @@
+Actions
+Active
+Add Coach
+Add Employee
+Add Member
+Add Subscription
+Address
+Advanced Search
+All
+All Methods
+All Status
+All Statuses
+All Types
+Amount
+Attendance
+Back
+Back to List
+Body Measurements
+Cancelled
+Card
+Cash
+Clear
+Coach
+Coach Management
+Coaches List
+Completed
+Contact
+Contact Name
+Contact Phone
+Created At
+Current Members
+Date
+Date of Birth
+Description
+description)
+Documents
+Edit
+Edit Member
+Email
+Emergency Contact
+Employee
+Employee Management
+Employees List
+End Date
+Enrolled Programs
+Expired
+Export Excel
+Export PDF
+Female
+Filter
+Final Price
+Full Name
+Gender
+hasPages())
+Inactive
+Joined
+Last Updated
+Male
+Manage attendance for your training sessions
+Manage coach profiles and specialties
+Manage employee records and information
+Manage member records
+Manage member records and information
+Manage member subscriptions
+Manage payment records
+Max Members
+Medical Consent
+Member
+Member Details
+Member ID
+Member Information
+Member Management
+Members
+Members enrolled in your training programs
+Members List
+Method
+My Members
+My Sessions
+My Subscriptions
+Name
+No coaches found
+No employees found
+No members enrolled
+No members found
+No members found in your programs
+No members in this session
+No payments found
+No payments recorded
+No programs
+No sessions
+No sessions found
+No sessions scheduled
+No subscriptions found
+Notes
+notes)
+Paid
+Payment Date
+Payment Details
+Payment History
+Payment Information
+Payment Method
+Payments
+Period
+Personal Information
+Phone
+Position
+Program
+Program Details
+Program Information
+Program Name
+Progress Report
+Quick Actions
+Receipt Number
+Record Payment
+Remaining
+Reset
+Role
+salary)
+Save Attendance
+Scheduled
+Search
+Session Attendance
+Session Details
+Session History
+Session Information
+Sessions
+Specialty
+Start Date
+Status
+Subscription
+Subscription Details
+Subscription Financial Summary
+Subscription Information
+Subscription Type
+Subscriptions
+Suspended
+System Information
+Time
+Title
+Total Paid
+Total Sessions
+Training Goals
+Training sessions assigned to you
+Transfer
+Type
+Update Session Status
+Update Status
+User Account
+View
+View your subscription history
+View your training sessions
+Your Attendance
