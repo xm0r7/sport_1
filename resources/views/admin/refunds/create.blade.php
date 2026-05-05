@@ -1,8 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center justify-between">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">إنشاء طلب استرداد</h2>
-            <a href="{{ route('admin.refunds.index') }}" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg">العودة</a>
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ __('Add New Refund') }}</h2>
+            <a href="{{ route('admin.refunds.index') }}" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg">{{ __('Back') }}</a>
         </div>
     </x-slot>
 
@@ -17,9 +17,9 @@
                     @csrf
 
                     <div>
-                        <label for="subscription_id" class="block text-sm font-medium text-gray-700 mb-2">الاشتراك *</label>
+                        <label for="subscription_id" class="block text-sm font-medium text-gray-700 mb-2">{{ __('Subscription') }} *</label>
                         <select id="subscription_id" name="subscription_id" x-model="subscriptionId" @change="loadPayments()" class="w-full px-4 py-2 border border-gray-300 rounded-lg @error('subscription_id') border-red-500 @enderror" required>
-                            <option value="">اختر الاشتراك</option>
+                            <option value="">{{ __('Select subscription') }}</option>
                             @foreach ($subscriptions as $sub)
                                 <option value="{{ $sub->id }}" {{ old('subscription_id') == $sub->id ? 'selected' : '' }}>
                                     {{ $sub->member->full_name ?? '—' }} — {{ $sub->subscriptionType->name ?? '' }} ({{ number_format($sub->final_price, 2) }})
@@ -30,9 +30,9 @@
                     </div>
 
                     <div>
-                        <label for="payment_id" class="block text-sm font-medium text-gray-700 mb-2">الدفعة *</label>
+                        <label for="payment_id" class="block text-sm font-medium text-gray-700 mb-2">{{ __('Payment') }} *</label>
                         <select id="payment_id" name="payment_id" x-model="paymentId" @change="updateMaxAmount()" class="w-full px-4 py-2 border border-gray-300 rounded-lg @error('payment_id') border-red-500 @enderror" required>
-                            <option value="">اختر الدفعة</option>
+                            <option value="">{{ __('Select Payment') }}</option>
                             <template x-for="p in payments" :key="p.id">
                                 <option :value="p.id" x-text="'#' + p.id + ' — ' + parseFloat(p.amount).toFixed(2) + ' (' + p.payment_date + ')'"></option>
                             </template>
@@ -41,21 +41,21 @@
                     </div>
 
                     <div>
-                        <label for="amount" class="block text-sm font-medium text-gray-700 mb-2">مبلغ الاسترداد *</label>
+                        <label for="amount" class="block text-sm font-medium text-gray-700 mb-2">{{ __('Refund Amount') }} *</label>
                         <input type="number" step="0.01" min="0.01" :max="maxAmount" id="amount" name="amount" value="{{ old('amount') }}" class="w-full px-4 py-2 border border-gray-300 rounded-lg @error('amount') border-red-500 @enderror" required>
-                        <p class="mt-1 text-xs text-gray-500" x-show="maxAmount > 0">الحد الأقصى: <span x-text="maxAmount.toFixed(2)"></span></p>
+                        <p class="mt-1 text-xs text-gray-500" x-show="maxAmount > 0">{{ __('Maximum:') }} <span x-text="maxAmount.toFixed(2)"></span></p>
                         @error('amount')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
                     </div>
 
                     <div>
-                        <label for="reason" class="block text-sm font-medium text-gray-700 mb-2">سبب الاسترداد *</label>
+                        <label for="reason" class="block text-sm font-medium text-gray-700 mb-2">{{ __('Refund Reason') }} *</label>
                         <textarea id="reason" name="reason" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg @error('reason') border-red-500 @enderror" required>{{ old('reason') }}</textarea>
                         @error('reason')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
                     </div>
 
                     <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
-                        <a href="{{ route('admin.refunds.index') }}" class="bg-gray-500 hover:bg-gray-600 text-white font-semibold px-6 py-2 rounded-lg">إلغاء</a>
-                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2 rounded-lg">إرسال الطلب</button>
+                        <a href="{{ route('admin.refunds.index') }}" class="bg-gray-500 hover:bg-gray-600 text-white font-semibold px-6 py-2 rounded-lg">{{ __('Cancel') }}</a>
+                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2 rounded-lg">{{ __('Submit Request') }}</button>
                     </div>
                 </form>
             </div>

@@ -15,12 +15,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RbacSeeder::class,
             AdminUserSeeder::class,
-        ]);
-
-        // إنشاء مستخدم تجريبي (اختياري)
-        \App\Models\User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            SettingsSeeder::class,
         ]);
     }
 }

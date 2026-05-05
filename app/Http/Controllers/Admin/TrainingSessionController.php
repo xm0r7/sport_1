@@ -63,14 +63,15 @@ class TrainingSessionController extends Controller
             'start_time' => 'required|date_format:H:i',
             'end_time' => 'required|date_format:H:i|after:start_time',
             'status' => 'required|in:scheduled,completed,cancelled',
-            'recurrence_pattern' => 'required|in:none,daily,weekly,monthly',
+            'recurrence_pattern' => 'nullable|in:none,daily,weekly,monthly',
             'notes' => 'nullable|string|max:1000',
             'members' => 'nullable|array',
             'members.*' => 'exists:members,id',
         ]);
 
         $members = $validated['members'] ?? [];
-        $recurrence = $validated['recurrence_pattern'];
+        $recurrence = $validated['recurrence_pattern'] ?? 'none';
+        $validated['recurrence_pattern'] = $recurrence;
         unset($validated['members']);
 
         $program = TrainingProgram::findOrFail($validated['training_program_id']);

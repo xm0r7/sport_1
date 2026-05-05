@@ -35,7 +35,7 @@
                         لوحة المدير
                     </x-nav-link>
                     
-                    <x-nav-link :href="route('admin.activity.logs')" :active="request()->routeIs('admin.activity.logs')">
+                    <x-nav-link :href="route('admin.activity-logs.index')" :active="request()->routeIs('admin.activity-logs.index')">
                         سجل النشاطات
                     </x-nav-link>
                     

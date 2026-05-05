@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Employee;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use App\Exports\EmployeesExport;
 use Maatwebsite\Excel\Facades\Excel;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -85,8 +86,8 @@ class EmployeeController extends Controller
             'status'     => 'required|in:active,inactive',
         ]);
 
-        // كلمة سر مؤقتة للموظف
-        $tempPassword = 'password123';
+        // كلمة سر مؤقتة قوية للموظف
+        $tempPassword = Str::random(16);
 
         // إنشاء User
         $user = User::create([
@@ -115,7 +116,8 @@ class EmployeeController extends Controller
 
         return redirect()
             ->route('admin.employees.index')
-            ->with('success', __('messages.employees.created'));
+            ->with('success', __('messages.employees.created'))
+            ->with('temporary_password', $tempPassword);
     }
 
     /**

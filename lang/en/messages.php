@@ -33,6 +33,7 @@ return [
         'updated' => 'Employee data updated successfully.',
         'status_updated' => 'Employee status updated successfully.',
         'deleted' => 'Employee and related data deleted successfully.',
+        'temporary_password_notice' => 'The temporary password for this account is shown below. This is the only time it will be displayed — please save it now.',
     ],
 
     'coaches' => [
@@ -40,6 +41,7 @@ return [
         'updated' => 'Coach data updated successfully.',
         'status_updated' => 'Coach status updated successfully.',
         'deleted' => 'Coach deleted successfully.',
+        'temporary_password_notice' => 'The temporary password for this account is shown below. This is the only time it will be displayed — please save it now.',
     ],
 
     'members' => [
@@ -48,6 +50,7 @@ return [
         'status_updated' => 'Member status updated successfully.',
         'deleted' => 'Member and related data deleted successfully.',
         'profile_missing' => 'No member profile is linked to your account.',
+        'temporary_password_notice' => 'The temporary password for this account is shown below. This is the only time it will be displayed — please save it now.',
     ],
 
     'subscriptions' => [

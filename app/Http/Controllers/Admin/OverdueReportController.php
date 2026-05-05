@@ -14,9 +14,10 @@ class OverdueReportController extends Controller
         $subscriptions = Subscription::query()
             ->with(['member', 'subscriptionType', 'payments', 'refunds'])
             ->where('status', '!=', 'cancelled')
+            ->where('end_date', '<', now())
             ->get()
             ->filter(function ($sub) {
-                return $sub->remaining > 0 && $sub->end_date && $sub->end_date->isPast();
+                return $sub->remaining > 0;
             })
             ->map(function ($sub) {
                 $sub->overdue_days = now()->diffInDays($sub->end_date);

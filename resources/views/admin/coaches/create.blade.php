@@ -10,13 +10,19 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                 </svg>
                 {{ __('Back to List') }}
-            <x-alert type="error" class="mb-6">
-                <ul class="list-disc list-inside space-y-1">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </x-alert>
+            </a>
+        </div>
+    </x-slot>
+
+    <div class="max-w-5xl mx-auto">
+        @if ($errors->any())
+        <x-alert type="error" class="mb-6">
+            <ul class="list-disc list-inside space-y-1">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </x-alert>
         @endif
 
         <!-- Form Card -->
@@ -87,6 +93,17 @@
                     <div>
                         <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">
                             {{ __('Phone Number') }}
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                </svg>
+                            </div>
+                            <input type="text" name="phone" id="phone"
+                                   value="{{ old('phone') }}"
+                                   class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-colors duration-200"
+                                   placeholder="{{ __('Enter phone number') }}">
                         </div>
                     </div>
 
@@ -94,6 +111,7 @@
                     <div class="md:col-span-2">
                         <label for="specialty" class="block text-sm font-medium text-gray-700 mb-2">
                             {{ __('Specialty') }}
+                        </label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -110,7 +128,9 @@
                     <!-- Status -->
                     <div class="md:col-span-2">
                         <label for="status" class="block text-sm font-medium text-gray-700 mb-2">
-                            {{ __('Status') }} class="block w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-colors duration-200">
+                            {{ __('Status') }} <span class="text-red-500">*</span>
+                        </label>
+                        <select name="status" id="status" class="block w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-colors duration-200">
                             <option value="active" {{ old('status') == 'active' ? 'selected' : '' }}>{{ __('Active') }}</option>
                             <option value="inactive" {{ old('status') == 'inactive' ? 'selected' : '' }}>{{ __('Inactive') }}</option>
                         </select>

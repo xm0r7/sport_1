@@ -77,14 +77,22 @@ Route::middleware(['auth', 'role:admin'])
         Route::patch('users/{user}/toggle-status', [UserController::class, 'toggleStatus'])
             ->name('users.toggle');
 
+        // Employees Export (must be before resource to avoid {employee} conflict)
+        Route::get('employees/export/excel', [EmployeeController::class, 'exportExcel'])
+            ->name('employees.export.excel');
+        Route::get('employees/export/pdf', [EmployeeController::class, 'exportPdf'])
+            ->name('employees.export.pdf');
+
         // Employees
         Route::resource('employees', EmployeeController::class);
         Route::patch('employees/{employee}/toggle', [EmployeeController::class, 'toggle'])
             ->name('employees.toggle');
 
-        // ✅ Employees Export Excel
-        Route::get('employees/export/excel', [EmployeeController::class, 'exportExcel'])
-            ->name('employees.export.excel');
+        // Coaches Export (must be before resource to avoid {coach} conflict)
+        Route::get('coaches/export/excel', [CoachController::class, 'exportExcel'])
+            ->name('coaches.export.excel');
+        Route::get('coaches/export/pdf', [CoachController::class, 'exportPdf'])
+            ->name('coaches.export.pdf');
 
         // Coaches
         Route::resource('coaches', CoachController::class);
@@ -108,7 +116,7 @@ Route::middleware(['auth', 'role:admin'])
 
         // Activity Logs
         Route::get('activity-logs', [ActivityLogController::class, 'index'])
-            ->name('activity.logs');
+            ->name('activity-logs.index');
 
         // Settings
         Route::get('settings', [\App\Http\Controllers\Admin\SettingsController::class, 'index'])
@@ -169,17 +177,6 @@ Route::middleware(['auth', 'role:admin'])
             Route::get('attendance', [ReportController::class, 'attendance'])->name('attendance');
             Route::get('coaches', [ReportController::class, 'coaches'])->name('coaches');
         });
-
-        Route::get('employees/export/pdf', 
-            [\App\Http\Controllers\Admin\EmployeeController::class, 'exportPdf']
-                  )->name('employees.export.pdf');
-
-        Route::get('coaches/export/excel', [CoachController::class, 'exportExcel'])
-                  ->name('coaches.export.excel');
-        
-                  
-        Route::get('coaches/export/pdf', [CoachController::class, 'exportPdf'])
-                  ->name('coaches.export.pdf');
 
         // Notifications
         Route::get('notifications', [\App\Http\Controllers\Admin\NotificationController::class, 'index'])->name('notifications.index');

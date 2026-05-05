@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Member;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use App\Exports\MembersExport;
 use Maatwebsite\Excel\Facades\Excel;
 use Mpdf\Mpdf;
@@ -61,12 +62,20 @@ class MemberController extends Controller
             'status'           => 'required|in:active,inactive,suspended',
         ]);
 
-        // إنشاء حساب مستخدم للعضو
+        // إنشاء حساب مستخدم للعضو — كلمة المرور تُحفظ hashed فقط، وتُعرض مرة واحدة في session
+        $tempPassword = Str::random(16);
+
+        $userStatus = match($validated['status']) {
+            'active'    => 'active',
+            'suspended' => 'suspended',
+            default     => 'inactive',
+        };
+
         $user = User::create([
             'name'     => $validated['first_name'] . ' ' . $validated['last_name'],
             'email'    => $validated['email'],
-            'password' => Hash::make('password123'),
-            'status'   => $validated['status'] === 'active' ? 'active' : 'inactive',
+            'password' => Hash::make($tempPassword),
+            'status'   => $userStatus,
         ]);
         $user->assignRole('member');
 
@@ -76,7 +85,8 @@ class MemberController extends Controller
 
         return redirect()
             ->route('admin.members.index')
-            ->with('success', __('messages.members.created'));
+            ->with('success', __('messages.members.created'))
+            ->with('temporary_password', $tempPassword);
     }
 
     public function show(Member $member)
@@ -108,11 +118,17 @@ class MemberController extends Controller
             'status'           => 'required|in:active,inactive,suspended',
         ]);
 
+        $userStatus = match($validated['status']) {
+            'active'    => 'active',
+            'suspended' => 'suspended',
+            default     => 'inactive',
+        };
+
         if ($user) {
             $user->update([
                 'name'  => $validated['first_name'] . ' ' . $validated['last_name'],
                 'email' => $validated['email'],
-                'status' => $validated['status'] === 'active' ? 'active' : 'inactive',
+                'status' => $userStatus,
             ]);
         }
 

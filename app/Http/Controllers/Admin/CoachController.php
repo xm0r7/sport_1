@@ -7,9 +7,11 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Coach;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use App\Exports\CoachesExport;
 use Maatwebsite\Excel\Facades\Excel;
-use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Mpdf\Mpdf;
 
 class CoachController extends Controller
@@ -67,8 +69,8 @@ class CoachController extends Controller
             'status'     => 'required|in:active,inactive',
         ]);
 
-        // كلمة مرور مؤقتة
-        $tempPassword = 'password123';
+        // كلمة مرور مؤقتة عشوائية — تُحفظ hashed فقط، وتُعرض مرة واحدة في session
+        $tempPassword = Str::random(16);
 
         // إنشاء المستخدم
         $user = User::create([
@@ -96,7 +98,8 @@ class CoachController extends Controller
 
         return redirect()
             ->route('admin.coaches.index')
-            ->with('success', __('messages.coaches.created'));
+            ->with('success', __('messages.coaches.created'))
+            ->with('temporary_password', $tempPassword);
     }
 
     /**
@@ -127,7 +130,7 @@ class CoachController extends Controller
         $validated = $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name'  => 'required|string|max:255',
-            'email'      => 'required|email|unique:users,email,' . $user->id,
+            'email'      => ['required', 'email', Rule::unique('users', 'email')->ignore($user->id), Rule::unique('coaches', 'email')->ignore($coach->id)],
             'phone'      => 'nullable|string|max:20',
             'specialty'  => 'nullable|string|max:255',
             'status'     => 'required|in:active,inactive',
@@ -188,14 +191,14 @@ class CoachController extends Controller
      */
     public function destroy(Coach $coach)
     {
-        $user = $coach->user;
-
-        $coach->delete();
-
-        if ($user) {
-            $user->syncRoles([]);
-            $user->delete();
-        }
+        DB::transaction(function () use ($coach) {
+            $user = $coach->user;
+            $coach->delete();
+            if ($user) {
+                $user->syncRoles([]);
+                $user->delete();
+            }
+        });
 
         logActivity('delete_coach', "تم حذف المدرب رقم: {$coach->id}");
 

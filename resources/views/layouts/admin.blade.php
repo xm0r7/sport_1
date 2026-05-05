@@ -19,7 +19,7 @@
                 <a href="{{ route('admin.dashboard') }}" class="block hover:text-yellow-300">{{ __('Dashboard') }}</a>
                 <a href="{{ route('admin.employees.index') }}" class="block hover:text-yellow-300">{{ __('Employees') }}</a>
                 <a href="{{ route('admin.users.index') }}" class="block hover:text-yellow-300">{{ __('Users') }}</a>
-                <a href="{{ route('admin.activity.logs') }}" class="block hover:text-yellow-300">{{ __('Activity Log') }}</a>
+                <a href="{{ route('admin.activity-logs.index') }}" class="block hover:text-yellow-300">{{ __('Activity Log') }}</a>
             </nav>
         </aside>
 

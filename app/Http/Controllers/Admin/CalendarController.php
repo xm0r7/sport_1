@@ -37,8 +37,8 @@ class CalendarController extends Controller
             return [
                 'id' => $session->id,
                 'title' => $session->title,
-                'start' => $session->date->format('Y-m-d') . 'T' . $session->start_time,
-                'end' => $session->date->format('Y-m-d') . 'T' . $session->end_time,
+                'start' => $session->date->format('Y-m-d') . 'T' . ($session->start_time ?? '00:00:00'),
+                'end'   => $session->date->format('Y-m-d') . 'T' . ($session->end_time   ?? '00:00:00'),
                 'backgroundColor' => $color['bg'],
                 'borderColor' => $color['border'],
                 'url' => route('admin.training-sessions.show', $session->id),

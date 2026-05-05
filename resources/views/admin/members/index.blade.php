@@ -35,6 +35,30 @@
             </x-alert>
         @endif
 
+        <!-- Temporary Password (shown once only) -->
+        @if (session('temporary_password'))
+            <div class="rounded-xl border border-yellow-300 bg-yellow-50 p-5 shadow-sm" role="alert">
+                <div class="flex items-start gap-3">
+                    <svg class="mt-0.5 h-5 w-5 flex-shrink-0 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                    </svg>
+                    <div class="flex-1">
+                        <p class="font-semibold text-yellow-800">{{ __('messages.members.temporary_password_notice') }}</p>
+                        <div class="mt-3 flex items-center gap-3">
+                            <code class="rounded-lg bg-yellow-100 px-4 py-2 font-mono text-lg font-bold tracking-widest text-yellow-900 select-all border border-yellow-300">
+                                {{ session('temporary_password') }}
+                            </code>
+                            <button type="button"
+                                onclick="navigator.clipboard.writeText('{{ session('temporary_password') }}').then(() => { this.textContent = '{{ __('Copied!') }}'; setTimeout(() => { this.textContent = '{{ __('Copy') }}'; }, 2000); })"
+                                class="inline-flex items-center rounded-lg bg-yellow-600 px-3 py-2 text-sm font-medium text-white hover:bg-yellow-700 transition-colors">
+                                {{ __('Copy') }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
+
         <!-- Search and Filters -->
         <div class="bg-white rounded-xl shadow-lg border border-gray-100 p-6">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">

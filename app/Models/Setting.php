@@ -48,8 +48,9 @@ class Setting extends Model
             ]
         );
 
-        // Clear cache
+        // Clear individual key cache and the all_settings aggregate cache
         Cache::forget("setting_{$key}");
+        Cache::forget('all_settings');
     }
 
     /**
